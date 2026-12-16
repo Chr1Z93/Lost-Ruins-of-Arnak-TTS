@@ -89,8 +89,9 @@ do
 
   -- searches the specified position (a single point)
   function SearchLib.atPosition(pos, filter, debug)
+    if not pos then return {} end
     return performSearch({
-      pos    = pos:setAt("y", 1.5),
+      pos    = { pos[1], 1.5, pos[3] },
       filter = filter,
       debug  = debug
     })
